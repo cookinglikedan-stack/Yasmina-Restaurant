@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasmina's Itzalanyasayan - Restaurante Multidimensional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde-pastel: #a8d5ba;
+            --verde-suave: #c8e6c9;
+            --rosa-pastel: #f8bbd0;
+            --rosa-suave: #fce4ec;
+            --blanco: #ffffff;
+            --texto-principal: #2c3e2c;
+            --texto-secundario: #5a6b5a;
+            --dorado: #d4af37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f9f5 0%, #fff5f7 100%);
+            color: var(--texto-principal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Header */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(168, 213, 186, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(248, 187, 208, 0.3) 0%, transparent 50%),
+                linear-gradient(to bottom, #ffffff 0%, #f8f9f8 100%);
+        }
+
+        .sacred-geometry {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 2rem;
+            position: relative;
+            animation: rotate 20s linear infinite;
+        }
+
+        .sacred-geometry svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-style: italic;
+            color: var(--texto-principal);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--texto-secundario);
+            margin-bottom: 1rem;
+        }
+
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--texto-secundario);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .heart-vegetables {
+            width: 280px;
+            height: 200px;
+            margin: 2rem 0;
+            background: linear-gradient(135deg, var(--verde-pastel) 0%, var(--rosa-pastel) 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+            box-shadow: 0 20px 40px rgba(168, 213, 186, 0.3);
+        }
+
+        .heart-vegetables::before {
+            content: "🥗";
+            font-size: 4rem;
+        }
+
+        .hours {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1.5rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 2px solid var(--verde-pastel);
+            margin-top: 2rem;
+        }
+
+        .hours h3 {
+            color: var(--texto-principal);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .hours p {
+            color: var(--texto-secundario);
+            font-size: 1rem;
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            padding: 5rem 2rem;
+            background: linear-gradient(to right, rgba(168, 213, 186, 0.1) 0%, rgba(248, 187, 208, 0.1) 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .philosophy-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--verde-pastel);
+        }
+
+        .philosophy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .philosophy-card:nth-child(2) {
+            border-top-color: var(--rosa-pastel);
+        }
+
+        .philosophy-card:nth-child(3) {
+            border-top-color: var(--dorado);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .philosophy-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--texto-principal);
+            margin-bottom: 1rem;
+        }
+
+        .philosophy-text p {
+            color: var(--texto-secundario);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Menu Sections */
+        .menu-section {
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .menu-section:nth-child(even) {
+            background: rgba(168, 213, 186, 0.05);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--texto-principal);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--verde-pastel), var(--rosa-pastel));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--texto-secundario);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(168, 213, 186, 0.3);
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--verde-pastel), var(--rosa-pastel));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--texto-principal);
+            flex: 1;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            color: var(--verde-pastel);
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+
+        .item-description {
+            color: var(--texto-secundario);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-note {
+            font-size: 0.85rem;
+            color: var(--rosa-pastel);
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        .favorite-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--rosa-pastel) 0%, var(--verde-pastel) 100%);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Special Sections */
+        .special-note {
+            background: linear-gradient(135deg, var(--rosa-suave) 0%, var(--verde-suave) 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 3rem auto;
+            max-width: 800px;
+            border: 2px dashed var(--verde-pastel);
+        }
+
+        .special-note p {
+            color: var(--texto-principal);
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+
+        /* Country Headers */
+        .country-header {
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .country-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--texto-principal);
+            letter-spacing: 5px;
+        }
+
+        /* Footer Info */
+        .footer-info {
+            background: linear-gradient(135deg, var(--texto-principal) 0%, #1a2a1a 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--verde-pastel);
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: var(--rosa-pastel);
+            color: var(--texto-principal);
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            margin: 1rem 0;
+            animation: pulse 2s infinite;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .philosophy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Decorative elements */
+        .leaf-decoration {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .leaf-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .leaf-2 { top: 30%; right: 5%; animation-delay: 2s; }
+        .leaf-3 { top: 60%; left: 3%; animation-delay: 4s; }
+        .leaf-4 { top: 80%; right: 8%; animation-delay: 6s; }
+
+        /* Category badges */
+        .category-badge {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge-appetizer { background: #e8f5e9; color: #2e7d32; }
+        .badge-mexican { background: #fff3e0; color: #ef6c00; }
+        .badge-asian { background: #fce4ec; color: #c2185b; }
+        .badge-thai { background: #f3e5f5; color: #7b1fa2; }
+        .badge-indian { background: #e8eaf6; color: #303f9f; }
+        .badge-special { background: #e0f2f1; color: #00695c; }
+        .badge-salad { background: #f1f8e9; color: #558b2f; }
+        .badge-drink { background: #e3f2fd; color: #1565c0; }
+        .badge-dessert { background: #fce4ec; color: #880e4f; }
+
+        /* Kids menu special */
+        .kids-section {
+            background: linear-gradient(135deg, var(--rosa-suave) 0%, var(--verde-suave) 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem auto;
+            max-width: 600px;
+            text-align: center;
+            border: 3px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .kids-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--texto-principal);
+            margin-bottom: 1rem;
+        }
+
+        .kids-price {
+            font-size: 3rem;
+            color: var(--rosa-pastel);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative leaves -->
+    <div class="leaf-decoration leaf-1">🌿</div>
+    <div class="leaf-decoration leaf-2">🍃</div>
+    <div class="leaf-decoration leaf-3">🌱</div>
+    <div class="leaf-decoration leaf-4">🌾</div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="sacred-geometry">
+            <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#d4af37" stroke-width="0.5"/>
+                <circle cx="50" cy="50" r="35" fill="none" stroke="#d4af37" stroke-width="0.5"/>
+                <circle cx="50" cy="50" r="25" fill="none" stroke="#d4af37" stroke-width="0.5"/>
+                <circle cx="50" cy="50" r="15" fill="none" stroke="#d4af37" stroke-width="0.5"/>
+                <line x1="50" y1="5" x2="50" y2="95" stroke="#d4af37" stroke-width="0.5"/>
+                <line x1="5" y1="50" x2="95" y2="50" stroke="#d4af37" stroke-width="0.5"/>
+                <line x1="18" y1="18" x2="82" y2="82" stroke="#d4af37" stroke-width="0.5"/>
+                <line x1="82" y1="18" x2="18" y2="82" stroke="#d4af37" stroke-width="0.5"/>
+                <circle cx="50" cy="50" r="5" fill="#d4af37"/>
+            </svg>
+        </div>
+
+        <h1 class="logo-text">Yasmina's Itzalanyasayan</h1>
+        <p class="subtitle">Restaurante Multidimensional</p>
+        <p class="tagline">A Base de Plantas • Cocina Cósmica y del Mundo</p>
+
+        <div class="heart-vegetables"></div>
+
+        <div class="hours fade-in">
+            <h3>Creando Juntos</h3>
+            <p>Lunes ~ Sábado<br>11:30am ~ 10pm<br>¡Nos Encontramos!</p>
+        </div>
+    </header>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy">
+        <div class="container">
+            <div class="philosophy-grid">
+                <div class="philosophy-card fade-in">
+                    <div class="card-icon">🍓</div>
+                    <h4>Alimentos Vivos</h4>
+                    <p>La belleza de la comida como medicina es que la elección de sanar y promover la salud puede comenzar tan pronto como la próxima comida.</p>
+                </div>
+                <div class="philosophy-card fade-in">
+                    <div class="card-icon">💚</div>
+                    <h4>Buena Comida = Buen Estado</h4>
+                    <p>La comida que consumes puede ser la forma más segura y poderosa de medicina o la forma más lenta de veneno.</p>
+                </div>
+                <div class="philosophy-card fade-in">
+                    <div class="card-icon">✨</div>
+                    <h4>Nutrición Luz</h4>
+                    <p>Activando la Nueva Tierra a través de la alquimia y sanación por medio de la comida.</p>
+                </div>
+            </div>
+
+            <div class="philosophy-text fade-in">
+                <h3>Nos Enfocamos en Alimentos Altos en Minerales</h3>
+                <p>Los Minerales son los conductores de Electricidad en el Cuerpo, facilitan el Movimiento y Fluidez de Información en el Cuerpo. Importante mantener una Dieta Rica en Minerales ~Alcalina, para que el Cuerpo Sea Receptivo a Información Cósmica y Recordar Nuestra Esencia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Notes -->
+    <div class="special-note fade-in">
+        <p>✨ Menú Libre de Lácteos y Libre de Gluten (Excepción: Gyozas y Galletas)</p>
+        <p>🌱 Nuestro Menú es 100% Vegano</p>
+        <p>➕ Agregar Tofu (Proteína Adicional) a cualquier platillo ~ $70 extra</p>
+        <p>🍯 Nota: Algunas bebidas contienen Miel</p>
+    </div>
+
+    <!-- Appetizers -->
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Entradas</h2>
+            <p class="section-subtitle">Appetizers</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-appetizer">Entrada</span>
+                <div class="item-header">
+                    <h3 class="item-name">Guacamole</h3>
+                    <span class="item-price">$160</span>
+                </div>
+                <p class="item-description">Aguacate, Cilantro, Cebolla, Olivos, Pistachos, Aceite de Olivo, Limón, Zeolite-mineral volcánico (remueve metales pesados del cuerpo)</p>
+                <p class="item-note">¡Somos Famosos por nuestro Guacamole!</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-appetizer">Entrada</span>
+                <div class="item-header">
+                    <h3 class="item-name">Tostadas de Jamaica</h3>
+                    <span class="item-price">$160</span>
+                </div>
+                <p class="item-description">3 tostadas, cubiertas con Aderezo de Cacahuate, Ajonjolí, Ajo, Flor de Jamaica, Algas Marinas Frescas, Semillas de Cáñamo, Aceite de Olivo</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-appetizer">Entrada</span>
+                <div class="item-header">
+                    <h3 class="item-name">Papa a la Crema</h3>
+                    <span class="item-price">$160</span>
+                </div>
+                <p class="item-description">Papas picadas bañadas en salsa de Coco, Aderezo de Ajonjolí, Cacahuate y Ajo, Queso vegano, Magnesio, Cilantro, Aceite de Olivo</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-appetizer">Entrada</span>
+                <div class="item-header">
+                    <h3 class="item-name">Yummy Gyozas</h3>
+                    <span class="item-price">$220 / $150</span>
+                </div>
+                <p class="item-description">12 gyozas, 6 de papa, 6 de champiñón acompañadas con aderezo de cacahuate, ajonjolí, ajo, aceite de Olivos</p>
+                <p class="item-note">1/2 orden ~ $150</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mexican Cuisine -->
+    <section class="menu-section">
+        <div class="country-header fade-in">
+            <h3 class="country-name">MÉXICO</h3>
+        </div>
+
+        <div class="special-note fade-in" style="max-width: 600px;">
+            <p><strong>Nota Importante:</strong> Informarnos sobre cualquier alergia o sensibilidad alimentaria. No somos responsables de ninguna reacción.</p>
+        </div>
+
+        <div class="section-header fade-in">
+            <h2 class="section-title">Opciones Vegetarianas</h2>
+            <p class="section-subtitle">Relleno: Lenteja, Papa, Frijol, Nopal, Champiñón, Jamaica</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-mexican">Tacos</span>
+                <div class="item-header">
+                    <h3 class="item-name">Cuahtemoc Tacos Capeados</h3>
+                    <span class="item-price">$180 / $60</span>
+                </div>
+                <p class="item-description">Calabaza, Hongo Shitake o Mixto. Orden de 3 ~ $180, Individual ~ $60</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-mexican">Especial</span>
+                <div class="item-header">
+                    <h3 class="item-name">Tonantzin Quesadilla Roja <span class="favorite-badge">¡Favorita!</span></h3>
+                    <span class="item-price">$250</span>
+                </div>
+                <p class="item-description">Quesadilla mediana de masa roja (Nixtamal), la hacemos roja porque se le agrega a la masa una mezcla de Tomates deshidratados al Sol, Romero, Ajo tostado y Aceite de Olivo. Relleno: Elige entre Champiñon Shitake y Calabaza a la plancha o Capeados crujientes. Acompañado de Ensalada.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-mexican">Especial</span>
+                <div class="item-header">
+                    <h3 class="item-name">Tzolkin Quesadillas Verdes</h3>
+                    <span class="item-price">$180</span>
+                </div>
+                <p class="item-description">3 quesadillas, Queso Vegano, Algas Marinas, Aguacate, Cilantro, Semillas de Cáñamo y Aceite de Olivo</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-mexican">Especial</span>
+                <div class="item-header">
+                    <h3 class="item-name">Mole de Mamá</h3>
+                    <span class="item-price">$230</span>
+                </div>
+                <p class="item-description">Receta idéntica del mole auténtico tradicional mexicano de la bisabuela de Yasmina. Auténtico mole casero con papas y Tofu acompañado de multigranos y tortillas recién hechas.</p>
+            </div>
+        </div>
+
+        <!-- Kids Menu -->
+        <div class="kids-section fade-in">
+            <h3 class="kids-title">Menú Niños</h3>
+            <div class="kids-price">$150</div>
+            <p style="margin-top: 1rem; color: var(--texto-secundario);">
+                • Fideos de Arroz, Brócoli, Aceite de Olivo y Queso<br>
+                • Quesadillas con Aguacate (2)
+            </p>
+        </div>
+    </section>
+
+    <!-- Asian Cuisine -->
+    <section class="menu-section">
+        <div class="country-header fade-in">
+            <h3 class="country-name">ASIA</h3>
+        </div>
+
+        <div class="special-note fade-in">
+            <p>La Diatomea del Océano se agrega a todos los platillos asiáticos, es un mineral fósil que elimina los parásitos del cuerpo.</p>
+            <p>➕ Agrega Tofu (Proteína Adicional) ~ $70 extra</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-asian">Pad Thai</span>
+                <div class="item-header">
+                    <h3 class="item-name">Mex Pad Thai</h3>
+                    <span class="item-price">$230</span>
+                </div>
+                <p class="item-description">Fideos de Arroz, Verduras, Ajo, Salsa de Tamarindo - Cacahuate, Ajonjolí, Cilantro, Nuez de la India triturada.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-asian">Pad Thai</span>
+                <div class="item-header">
+                    <h3 class="item-name">Pad Thai Crujiente</h3>
+                    <span class="item-price">$230</span>
+                </div>
+                <p class="item-description">Fideos de Arroz fritos, Verduras, Ajo, Tofu, Cacahuate, Cilantro, Salsa de Tamarindo - Cacahuate y Ajonjolí.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-asian">Especial</span>
+                <div class="item-header">
+                    <h3 class="item-name">Tao Fideos con Hongos <span class="favorite-badge">¡Favorita de Yasmina!</span></h3>
+                    <span class="item-price">$230</span>
+                </div>
+                <p class="item-description">Fideos de Camote, Variedad de Hongos (Bebe Portabelos, Shitakes, Botón y Zetas), Espinaca, Kale, Verduras Verdes, Albacar, Ajo, Aceite Ajonjolí.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-asian">Arroz</span>
+                <div class="item-header">
+                    <h3 class="item-name">Qi-Chi Arroz Frito Nuez de la India</h3>
+                    <span class="item-price">$180</span>
+                </div>
+                <p class="item-description">Multigranos, Verduras, Nuez de la India, Ajo, Cilantro, Kale.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Thai Cuisine -->
+    <section class="menu-section">
+        <div class="country-header fade-in">
+            <h3 class="country-name">TAILANDIA</h3>
+        </div>
+
+        <div class="special-note fade-in">
+            <p>A todos los platillos tailandeses se les añade Magnesio - un elemento esencial para la salud de músculos, nervios, huesos, niveles de azúcar en la sangre, etc.</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-thai">Curry</span>
+                <div class="item-header">
+                    <h3 class="item-name">Curry Verde</h3>
+                    <span class="item-price">$250</span>
+                </div>
+                <p class="item-description">Verduras, Leche de Coco, Albahacar, Curry Verde. Acompañado de Multigranos.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-thai">Curry</span>
+                <div class="item-header">
+                    <h3 class="item-name">Curry Amarillo <span class="favorite-badge">¡Favorita de Yasmina!</span></h3>
+                    <span class="item-price">$250</span>
+                </div>
+                <p class="item-description">Verduras, Leche de Coco, Albahacar, Curry Amarillo. Acompañado de Multigranos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indian Cuisine -->
+    <section class="menu-section">
+        <div class="country-header fade-in">
+            <h3 class="country-name">INDIA</h3>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-indian">Curry</span>
+                <div class="item-header">
+                    <h3 class="item-name">Om Curry Indu con Papas <span class="favorite-badge">¡Favorita de Yasmina!</span></h3>
+                    <span class="item-price">$250</span>
+                </div>
+                <p class="item-description">Leche de Coco, Especies, Papa, Picante, Magnesio. Acompañado de Multigranos.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-indian">Arroz</span>
+                <div class="item-header">
+                    <h3 class="item-name">Namaste Arroz Masala</h3>
+                    <span class="item-price">$200</span>
+                </div>
+                <p class="item-description">Multigranos, Verduras, Tomate, Cebolla, Ajo, Cilantro, Hojas Aromáticas, Especies, toque picante. Artemisa - planta potente que elimina parásitos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- House Specials -->
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Especiales de la Casa</h2>
+            <p class="section-subtitle">House Specials</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-special">Sopa</span>
+                <div class="item-header">
+                    <h3 class="item-name">Lemuria Sopa de Algas <span class="favorite-badge">¡Favorita!</span></h3>
+                    <span class="item-price">$250 / $330</span>
+                </div>
+                <p class="item-description">Base Miso, Verduras, Jenjibre, Fideos de Arroz, 3 tipos de Algas, Aceite de Ajonjolí, Tofu, Aguacate, Cilantro, Limón.</p>
+                <p class="item-note">Agrega Gyozas de Champiñón ~ $80 extra</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-special">Pasta</span>
+                <div class="item-header">
+                    <h3 class="item-name">Atlantis Espagueti de Calabaza</h3>
+                    <span class="item-price">$230</span>
+                </div>
+                <p class="item-description">Calabaza Espiralizada, Champiñón, Albahacar, Queso Vegano, sobre una cama de Multigranos y Aderezo Asiático (Cacahuate, Ajo, Ajonjolí).</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-special">Sopa</span>
+                <div class="item-header">
+                    <h3 class="item-name">Laniakea Sopa de Caroteno <span class="favorite-badge">¡Favorita!</span></h3>
+                    <span class="item-price">$270</span>
+                </div>
+                <p class="item-description">Verduras, Multigranos, Fideos de Camote, Tofu, Aguacate, Ajo, Cilantro. Caldo: Jugo Natural de Zanahoria, Jugo Natural de Naranja, Jugo Natural de Jengibre, salsa de Tomate. Un Verdadero Elixir. Potente para eliminar la radiación del cuerpo.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-special">Ensalada</span>
+                <div class="item-header">
+                    <h3 class="item-name">Orion Ensalada de Selenio</h3>
+                    <span class="item-price">$230</span>
+                </div>
+                <p class="item-description">Verdes guisados, Brócoli, Espárragos, Ejotes, Ajo frito, Aceite de Oliva, Cilantro, Fideos de Camote, Tofu, Jugo de Jengibre, Mezcla de Lechugas Verdes, Semillas de Girasol, Semillas de Cáñamo, Albahacar, Artemisa. Aderezo: Pepita de Calabaza tostada, Ajo y Romero. También elimina la Radiación del Organismo. ¡Exquisita!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Salads -->
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Ensaladas</h2>
+            <p class="section-subtitle">Salads</p>
+        </div>
+
+        <div class="special-note fade-in">
+            <p>Todas las ensaladas y bowls se les agrega ZEOLITA, un mineral volcánico que atrae los metales pesados fuera del cuerpo.</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-salad">Ensalada</span>
+                <div class="item-header">
+                    <h3 class="item-name">Yo Soy Unidad Ensalada Gyoza <span class="favorite-badge">¡Favorita!</span></h3>
+                    <span class="item-price">$250</span>
+                </div>
+                <p class="item-description">Mezcla de Lechugas, Kale, Zanahoria y Col Morado Rayado, Germinados, Fideos de Arroz, Semillas de Cáñamo, Semillas de Girasol, Albahacar, Algas, Jengibre y Cúrcuma rayados, Gyozas de Champiñón Hechas en casa.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-salad">Ensalada</span>
+                <div class="item-header">
+                    <h3 class="item-name">Yo Soy el Multiverso</h3>
+                    <span class="item-price">$220</span>
+                </div>
+                <p class="item-description">Mezcla de Lechugas, Kale, Zanahoria y Col Morado Rayado, Fideos de Arroz, Nuez de la India, Tofu, Aguacate, Germinados, Jengibre, Alga Fresca Wakame, en un Aderezo de Cacahuate Tostado, Ajonjolí, Ajo.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-salad">Ensalada</span>
+                <div class="item-header">
+                    <h3 class="item-name">Yo Soy Espiral <span class="favorite-badge">¡Favorita!</span></h3>
+                    <span class="item-price">$250</span>
+                </div>
+                <p class="item-description">Calabaza y Pepino crudo Espiralizado, Algas, Espárrago, Pistachos, Aguacate, Germinados. Aderezo: Aceite de Ajonjolí, Wasabi y Limón.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bowls -->
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Bowls</h2>
+            <p class="section-subtitle">~ $220</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-salad">Bowl</span>
+                <div class="item-header">
+                    <h3 class="item-name">Yo Soy Origen</h3>
+                    <span class="item-price">$220</span>
+                </div>
+                <p class="item-description">Mezcla de Lechugas, Kale, Multigranos (distintos tipos de Arroz, Quinoa, y Lenteja), Tofu, Aguacate, Nuez de la India, Jengibre, Germinados, Algas Marinas Frescas-Wakame. Aderezo: Cacahuate, Ajonjolí, Ajo tostado.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-salad">Bowl</span>
+                <div class="item-header">
+                    <h3 class="item-name">Yo Soy Infinito <span class="favorite-badge">¡Favorita!</span></h3>
+                    <span class="item-price">$220</span>
+                </div>
+                <p class="item-description">Mezcla de Lechugas, Kale, Multigranos, Algas Frescas, Tofu, Jenjibre, Germinados, Aceite de Ajonjolí, Aguacate, toque de Wasabi y Limón.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ceviches -->
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Ceviches</h2>
+            <p class="section-subtitle">~ $220</p>
+        </div>
+
+        <div class="special-note fade-in">
+            <p>A ambos Ceviches se les añade Diatomeas Del Mar, un mineral fósil que elimina parásitos del cuerpo.</p>
+            <p>➕ Agrega Tofu (Proteína Adicional) ~ $70 extra</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-special">Ceviche</span>
+                <div class="item-header">
+                    <h3 class="item-name">Pacha Mamá Ceviche Vegetariano</h3>
+                    <span class="item-price">$220</span>
+                </div>
+                <p class="item-description">Mezcla de Verduras rayadas crudas, Lentejas, Quinoa, Cilantro, Jengibre y Cúrcuma rayados, Albahacar, Germinados, Jugo de Limón, Aceite de Ajonjolí, Semillas de Linaza/Chía molidas, pulpa de Sábila.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-special">Ceviche</span>
+                <div class="item-header">
+                    <h3 class="item-name">Chakana Ceviche Espiralizado</h3>
+                    <span class="item-price">$220</span>
+                </div>
+                <p class="item-description">Pepino Espiralizado, Cebolla Morada Desflemada, Zanahoria y Col Morado Rayados, Limon, Germinados, Jenjibre, Algas frescas, Cilantro, Aguacate, Aceite de Oliva, toque de Chiles, toque Aderezo Tai de Té de limon - Cacahuate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Soups -->
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Sopas</h2>
+            <p class="section-subtitle">Soups</p>
+        </div>
+
+        <div class="special-note fade-in">
+            <p>Nuestras Sopas son cocinadas con Agua de Mar, una potente medicina en el Planeta. Limpia, Sana, Activa, ordena la información original de nuestro organismo, Habilitando así su Natural Inteligencia.</p>
+            <p><em>La Vida Comenzó en el Mar, Somos el Mar.</em></p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-special">Sopa</span>
+                <div class="item-header">
+                    <h3 class="item-name">Agartha Sopa Miso-Vegetales <span class="favorite-badge">¡Favorita!</span></h3>
+                    <span class="item-price">$220 / $300</span>
+                </div>
+                <p class="item-description">Base Miso, Verduras, Lentejas, Quinoa, Fideos de Arroz, Tofu, Aguacate, Jengibre, toque de aceite de ajonjolí, Cilantro y Limón.</p>
+                <p class="item-note">Agrega Gyozas de Champiñón ~ $80 extra</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-special">Sopa</span>
+                <div class="item-header">
+                    <h3 class="item-name">Arcturus Sopa de la Casa</h3>
+                    <span class="item-price">$180</span>
+                </div>
+                <p class="item-description">Sopa cortesía que recibes al llegar al espacio. Lenteja o Frijol Negro, Quinoa, Verduras, Especie, Aguacate, Cilantro, Toque picante.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-special">Sopa</span>
+                <div class="item-header">
+                    <h3 class="item-name">Alcyon Sopa Champiñón Cremoso <span class="favorite-badge">¡Favorita!</span></h3>
+                    <span class="item-price">$250</span>
+                </div>
+                <p class="item-description">Variedad de Hongos (Bebe Portabelos, Shitake, Botón, Zetas), Fideos de Arroz, Ajo dorado, Cilantro, en un caldo de Leche de Coco Tahini de Ajonjolí - Cacahuate, toque de Rábano.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drinks -->
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Bebidas</h2>
+            <p class="section-subtitle">Drinks</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-drink">Agua Fresca</span>
+                <div class="item-header">
+                    <h3 class="item-name">Aguas Frescas</h3>
+                    <span class="item-price">$80</span>
+                </div>
+                <p class="item-description">• Jamaica, té de Limón, Miel<br>• Té de Jazmín, Pulpa de Maracuya, Miel<br>• Cacao<br>• Coco Natural<br>• Agua Verde: Espinaca, Hierbabuena, Pepino, Jengibre, Naranja, Limón, Té de cola de caballo (contiene Silicio - Elemento de lo qué están hechos los Cristales, Cuarzos, ayuda a Cristalizar e Iluminar la Célula)</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-drink">Kombucha</span>
+                <div class="item-header">
+                    <h3 class="item-name">Kombuchas</h3>
+                    <span class="item-price">$90</span>
+                </div>
+                <p class="item-description">• Romero/Limón<br>• Fresa/Hierbabuena<br>• Manzanilla/Piña</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-drink">Cerveza</span>
+                <div class="item-header">
+                    <h3 class="item-name">Cerveza de Jengibre</h3>
+                    <span class="item-price">$90</span>
+                </div>
+                <p class="item-description">Fermento de Jengibre, estilo Kombucha</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-drink">Jugo</span>
+                <div class="item-header">
+                    <h3 class="item-name">Jugos Naturales ~ $120</h3>
+                    <span class="item-price"></span>
+                </div>
+                <p class="item-description"><strong>Andromeda-Verde:</strong> Brócoli, Espinaca, Kale, Nopal, Jenjibre, Sábila, Hierbabuena, Pepino, Naranja, Apio, Moringa, Espirulina. Nutre, Desentoxica, Fortalece el Cuerpo.</p>
+                <p class="item-description"><strong>Pleyades-Naranja:</strong> Zanahoria, Naranja, Cúrcuma, Jengibre, Pepino, Apio, Sábila, Té de Limón, Ashwaganda y Magnesio. Mejora el sistema inmune, Piel, Vista, Músculos, Huesos, Regula el sistema nervioso, Calma la ansiedad.</p>
+                <p class="item-description"><strong>Urantia-Morado:</strong> Betabel, Manzana, Espinaca, Hierbabuena, Sábila, Agua de Coco, Hongo Reishi, Hongo Melena de león. Potencializa la Mitocondria que es el dínamo en la célula, generando Energía, Fuerza, Vitalidad, Bienestar.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-drink">Shot</span>
+                <div class="item-header">
+                    <h3 class="item-name">Shots ~ $80</h3>
+                    <span class="item-price"></span>
+                </div>
+                <p class="item-description"><strong>Shot de Cilantro Gaia:</strong> purifica nuestro organismo. Esencia de Cilantro (desintoxica la sangre), Chlorella (limpia el hígado), Diatomeas del Océano (mineral fósil-elimina parásitos) y Zeolita (mineral volcánico, extrae metales pesados del cuerpo). POTENTE.</p>
+                <p class="item-description"><strong>Shot Sirio:</strong> Antiinflamatorio, Calma, Claridad Mental, Conecta. Contiene: Jengibre, Cúrcuma, Aloe Vera, Ashwaganda, Agua de Coco.</p>
+                <p class="item-description"><strong>Shot Inca:</strong> Shot de Vinagre de Manzana Orgánico, bueno para la digestión, Regenera la Flora Intestinal, Quema grasa, reduce la ansiedad por comer, Limpia Hígado, Sangre, Riñones, Vías Urinarias, mejora la Circulación, Regula el PH.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-drink">Té</span>
+                <div class="item-header">
+                    <h3 class="item-name">Tés Calientes ~ $80</h3>
+                    <span class="item-price"></span>
+                </div>
+                <p class="item-description">• Té de la Casa: Jenjibre, Cúrcuma, Limón<br>• Ayurvédico: Canela, Manzanilla, Cáscara de Naranja<br>• Pétalos de Rosas</p>
+                <p class="item-note" style="margin-top: 1rem; font-style: italic;">"Jugando con Universos a través de la Comida"<br>Mmm... Mágica, Medicina de Mamá<br>Activando lo Macro en el micro, el Magnífico Templo de nuestro Cuerpo.<br>Mapa del Cosmos<br>como es arriba es abajo, somos el Multiverso, somos la Existencia...<br>YO SOY</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Desserts -->
+    <section class="menu-section">
+        <div class="section-header fade-in">
+            <h2 class="section-title">Postres</h2>
+            <p class="section-subtitle">~ $160</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-dessert">Postre</span>
+                <div class="item-header">
+                    <h3 class="item-name">Alex Plátanos Deli</h3>
+                    <span class="item-price">$160</span>
+                </div>
+                <p class="item-description">Rebanadas de Plátano macho, capeado crujiente, acompañados de nieve vegana del chocolate Snickers, Hierbabuena, Chocolate Vegano líquido y un splash de jarabe de Maple.</p>
+            </div>
+
+            <div class="menu-item fade-in">
+                <span class="category-badge badge-dessert">Postre</span>
+                <div class="item-header">
+                    <h3 class="item-name">Ananda</h3>
+                    <span class="item-price">$160</span>
+                </div>
+                <p class="item-description">Nieve vegana de Fresa con Nuez de la India, Manzana Verde guisada en jarabe de Maple y Canela, mazapán de Cacahuate, Espirulina y Moringa, chocolate vegano, Hierbabuena, y un splash de jarabe de Maple.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-info">
+        <div class="footer-content">
+            <h3 class="footer-logo">Yasmina's Itzalanyasayan</h3>
+
+            <div class="footer-text">
+                <p>Yasmina es la Creadora de este Menú y Espacio, Madre de 6 Hijos, Manejadora Cuántica, Activadora, colaborando así con la Activación del Nuevo Humano, la Nueva Tierra.</p>
+                <p style="margin-top: 1rem;">Ofrece sesiones, limpiando información caduca y distorsionada, que ya no aplica, Activando Códigos, Frecuencias multidimensionales en el campo Energético que nos Alinean con nuestra Esencia Natural y nuestro Verdadero Propósito aquí en la Tierra. Habilitando así el Real Poder y Gozo en nuestro Ser y Vidas. Mutando de Homo sapiens a Humano Luz.</p>
+                <p style="margin-top: 1rem; font-weight: 600; color: var(--verde-pastel);">Es el Momento ya</p>
+            </div>
+
+            <div class="contact-info">
+                <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">📞 +52 322 104 3650</p>
+                <p>PRESENCIAL Y A DISTANCIA</p>
+            </div>
+
+            <div class="discount-badge">
+                🌟 OFRECEMOS 20% DESCUENTO LOCAL 🌟
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                (consideramos local a alguien que ha vivido en el área mínimo 1 año continuo)
+            </p>
+
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.7;">
+                * Nos reservamos el derecho de negar servicio a cualquier persona.<br>
+                * Todo arte presente en el restaurante se vende.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Parallax effect for decorative leaves
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.leaf-decoration').forEach((leaf, index) => {
+                const speed = 0.5 + (index * 0.1);
+                leaf.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+            });
+        });
+    </script>
+</body>
+</html>
